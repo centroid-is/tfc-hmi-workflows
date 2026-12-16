@@ -120,7 +120,12 @@ jobs:
           bash scripts/check-flutter-preferences-retired.sh
       - uses: ./.github/actions/setup-flutter
       - if: runner.os == 'Linux'
-        run: sudo apt-get install -y libglib2.0-dev
+        # The runner image ships a package index from the day it was built. Once
+        # the archive supersedes a version that index names, install answers 404
+        # until the next image, so refresh the index first.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libglib2.0-dev
       - uses: ./.github/actions/pub-get
         with:
           working-directory: src
@@ -159,7 +164,12 @@ jobs:
           token: ${{ secrets.GH_PAT }}
       - uses: ./.github/actions/setup-flutter
       - if: runner.os == 'Linux'
-        run: sudo apt-get install -y libglib2.0-dev
+        # The runner image ships a package index from the day it was built. Once
+        # the archive supersedes a version that index names, install answers 404
+        # until the next image, so refresh the index first.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libglib2.0-dev
       - uses: ./.github/actions/pub-get
         with:
           working-directory: src/centroid-hmi
